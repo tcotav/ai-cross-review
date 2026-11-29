@@ -37,9 +37,11 @@ looping. You decide when to run another round.
 It runs the `cross-review-brief` skill to write `task.md` from what you
 actually asked for earlier in the conversation — not a self-graded
 summary of the work, which would reintroduce the rationalization
-problem this whole thing exists to avoid — then drives `init` →
-`review` → reads `findings.md` and fixes what's real. Say which vendor
-to review with; if you don't, it should ask rather than assume.
+problem this whole thing exists to avoid — plus any invariants you or
+the repo docs stated and the results of checks already run. It then
+drives `init` → `review` → reads `findings.md` and fixes what's real.
+Say which vendor to review with; if you don't, it should ask rather
+than assume.
 
 ### Manual CLI
 
@@ -117,6 +119,8 @@ Reviewer: codex | Round: 1 | Severity: critical | Confidence: 90 | Status: open
 File: src/db.py:142
 
 User input is concatenated directly into the query string here.
+
+Failure scenario: searching for `' OR '1'='1` returns every user's rows.
 
 Suggested fix: build the query with the existing qb.param() helper.
 
